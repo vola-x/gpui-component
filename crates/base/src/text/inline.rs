@@ -1,3 +1,5 @@
+#[allow(unused_imports)]
+use crate::QuadStyle as _;
 use gpui::Corners;
 use std::{
     cell::RefCell,
@@ -475,7 +477,7 @@ impl Inline {
     #[allow(unused)]
     fn paint_selected_bounds(&self, bounds: Bounds<Pixels>, window: &mut Window, cx: &mut App) {
         window.paint_quad(
-            gpui::PaintQuad::new(bounds)
+            crate::paint_quad_new(bounds)
                 .background(gpui::hsla(0.58, 0.85, 0.62, 0.01))
                 .corner_radii(Corners::default())
                 .border_color(gpui::transparent_black())
@@ -735,7 +737,7 @@ impl Inline {
         let line_height = text_layout.line_height();
         if start_position.y == end_position.y {
             window.paint_quad(
-                gpui::PaintQuad::new(Bounds::from_corners(
+                crate::paint_quad_new(Bounds::from_corners(
                     start_position,
                     point(end_position.x, end_position.y + line_height),
                 ))
@@ -747,7 +749,7 @@ impl Inline {
             );
         } else {
             window.paint_quad(
-                gpui::PaintQuad::new(Bounds::from_corners(
+                crate::paint_quad_new(Bounds::from_corners(
                     start_position,
                     point(bounds.right(), start_position.y + line_height),
                 ))
@@ -760,7 +762,7 @@ impl Inline {
 
             if end_position.y > start_position.y + line_height {
                 window.paint_quad(
-                    gpui::PaintQuad::new(Bounds::from_corners(
+                    crate::paint_quad_new(Bounds::from_corners(
                         point(bounds.left(), start_position.y + line_height),
                         point(bounds.right(), end_position.y),
                     ))
@@ -773,7 +775,7 @@ impl Inline {
             }
 
             window.paint_quad(
-                gpui::PaintQuad::new(Bounds::from_corners(
+                crate::paint_quad_new(Bounds::from_corners(
                     point(bounds.left(), end_position.y),
                     point(end_position.x, end_position.y + line_height),
                 ))
@@ -798,7 +800,7 @@ impl Inline {
         for (range, color) in &self.range_backgrounds {
             for (row, left, right) in range_boxes(&glyphs, range.clone()) {
                 window.paint_quad(
-                    gpui::PaintQuad::new(Bounds::from_corners(
+                    crate::paint_quad_new(Bounds::from_corners(
                         point(origin.x + left, origin.y + line_height * row as f32),
                         point(origin.x + right, origin.y + line_height * (row + 1) as f32),
                     ))

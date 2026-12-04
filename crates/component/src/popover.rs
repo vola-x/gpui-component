@@ -382,7 +382,7 @@ impl RenderOnce for Popover {
                                     // Cover the ring and the antialiased base on both
                                     // sides of that edge before drawing its two slopes.
                                     window.paint_quad(
-                                        gpui::PaintQuad::new(arrow_join_bounds(
+                                        crate::paint_quad_new(arrow_join_bounds(
                                             points,
                                             side,
                                             px(1.),

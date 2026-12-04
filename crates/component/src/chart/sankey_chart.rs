@@ -661,7 +661,7 @@ impl<T> Plot for SankeyChart<T> {
                     origin_point(px(node.x1), px(node.y1.max(node.y0 + 1.)), bounds.origin),
                 );
                 window.paint_quad(
-                    gpui::PaintQuad::new(node_bounds)
+                    crate::paint_quad_new(node_bounds)
                         .background(colors[node.index])
                         .corner_radii(corner_radii),
                 );

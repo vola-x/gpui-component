@@ -180,9 +180,9 @@ impl TouchHandle {
             point(caret.left() - Self::KNOB_SIZE / 2., knob_top),
             size(Self::KNOB_SIZE, Self::KNOB_SIZE),
         );
-        window.paint_quad(gpui::PaintQuad::new(bar).background(color));
+        window.paint_quad(crate::paint_quad_new(bar).background(color));
         window.paint_quad(
-            gpui::PaintQuad::new(knob)
+            crate::paint_quad_new(knob)
                 .background(color)
                 .corner_radii(Self::KNOB_SIZE / 2.),
         );

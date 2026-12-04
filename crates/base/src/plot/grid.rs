@@ -81,7 +81,7 @@ impl Grid {
         for (start, end) in self.points(bounds) {
             for (start, end) in dash_segments(start, end, self.dash_array.as_deref()) {
                 window.paint_quad(
-                    gpui::PaintQuad::new(line_bounds(start, end)).background(self.stroke),
+                    crate::paint_quad_new(line_bounds(start, end)).background(self.stroke),
                 );
             }
         }

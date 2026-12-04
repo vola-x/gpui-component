@@ -680,7 +680,7 @@ impl Element for InlineFlow {
         for (element, background) in prepaint {
             if let Some((bounds, color)) = background {
                 window.paint_quad(
-                    gpui::PaintQuad::new(*bounds)
+                    crate::paint_quad_new(*bounds)
                         .background(*color)
                         .corner_radii(radius),
                 );

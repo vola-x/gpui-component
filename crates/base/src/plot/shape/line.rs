@@ -1,3 +1,5 @@
+#[allow(unused_imports)]
+use crate::QuadStyle as _;
 // @reference: https://d3js.org/d3-shape/line
 
 use gpui::{
@@ -125,7 +127,7 @@ impl<T> Line<T> {
 
     /// Paint the dots on the Line.
     fn paint_dot(&self, dot: Point<Pixels>) -> PaintQuad {
-        gpui::PaintQuad::new(gpui::bounds(dot, size(self.dot_size, self.dot_size)))
+        crate::paint_quad_new(gpui::bounds(dot, size(self.dot_size, self.dot_size)))
             .corner_radii(self.dot_size / 2.)
             .background(self.dot_fill)
             .border_widths(px(1.))

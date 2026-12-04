@@ -168,3 +168,8 @@ pub(crate) fn measure_enable() -> bool {
 
 #[cfg(test)]
 mod test_text_system;
+
+/// gpui-ce 0.3.0's `PaintQuad::new`, for a gpui-ce 0.2.2 without it.
+pub(crate) fn paint_quad_new(bounds: gpui::Bounds<gpui::Pixels>) -> gpui::PaintQuad {
+    gpui::fill(bounds, gpui::transparent_black())
+}

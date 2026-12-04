@@ -1,3 +1,5 @@
+#[allow(unused_imports)]
+use crate::QuadStyle as _;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -204,7 +206,7 @@ impl<H: ScrollbarHandle + Clone> Element for ScrollableMask<H> {
         window.with_content_mask(Some(mask), |window| {
             if let Some(color) = self.debug {
                 window.paint_quad(
-                    gpui::PaintQuad::new(bounds)
+                    crate::paint_quad_new(bounds)
                         .border_widths(Edges::all(px(1.0)))
                         .border_color(color)
                         .background(gpui::transparent_white())

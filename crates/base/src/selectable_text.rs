@@ -1,3 +1,5 @@
+#[allow(unused_imports)]
+use crate::QuadStyle as _;
 use std::ops::Range;
 
 use gpui::{
@@ -86,7 +88,7 @@ impl SelectableText {
         };
         for bounds in selection_quad_bounds(start, end, layout.bounds(), layout.line_height()) {
             window.paint_quad(
-                gpui::PaintQuad::new(bounds)
+                crate::paint_quad_new(bounds)
                     .background(color)
                     .corner_radii(Corners::default())
                     .border_widths(Edges::default())

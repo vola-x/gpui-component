@@ -1,3 +1,5 @@
+#[allow(unused_imports)]
+use crate::QuadStyle as _;
 use std::{cell::Cell, ops::Deref, panic::Location, rc::Rc};
 
 use web_time::{Duration, Instant};
@@ -1620,11 +1622,11 @@ impl Element for Scrollbar {
 
                     window.paint_layer(hitbox_bounds, |cx| {
                         cx.paint_quad(
-                            gpui::PaintQuad::new(painted_bounds).background(painted_track_bg),
+                            crate::paint_quad_new(painted_bounds).background(painted_track_bg),
                         );
 
                         cx.paint_quad(
-                            gpui::PaintQuad::new(painted_bounds)
+                            crate::paint_quad_new(painted_bounds)
                                 .corner_radii(0.)
                                 .background(gpui::transparent_black())
                                 .border_widths(if is_vertical {
@@ -1647,7 +1649,7 @@ impl Element for Scrollbar {
                         );
 
                         cx.paint_quad(
-                            gpui::PaintQuad::new(painted_thumb_bounds)
+                            crate::paint_quad_new(painted_thumb_bounds)
                                 .background(painted_thumb_bg)
                                 .corner_radii(radius),
                         );

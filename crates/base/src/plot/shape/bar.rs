@@ -216,7 +216,7 @@ impl<T> Bar<T> {
 
             let bg = (self.fill)(v, frame, self.alignment);
             graph.push(
-                gpui::PaintQuad::new(Bounds::from_corners(p1, p2))
+                crate::paint_quad_new(Bounds::from_corners(p1, p2))
                     .background(bg)
                     .corner_radii(self.corner_radii),
             );

@@ -250,3 +250,20 @@ pub mod test_support;
 
 #[cfg(test)]
 mod test_text_system;
+
+/// gpui-ce 0.3.0's `PaintQuad::new`, for a gpui-ce 0.2.2 without it.
+pub(crate) fn paint_quad_new(bounds: gpui::Bounds<gpui::Pixels>) -> gpui::PaintQuad {
+    gpui::fill(bounds, gpui::transparent_black())
+}
+
+/// gpui-ce 0.3.0's `PaintQuad::border_style`, for a gpui-ce 0.2.2 without it.
+pub(crate) trait QuadStyle {
+    fn border_style(self, style: gpui::BorderStyle) -> Self;
+}
+
+impl QuadStyle for gpui::PaintQuad {
+    fn border_style(mut self, style: gpui::BorderStyle) -> Self {
+        self.border_style = style;
+        self
+    }
+}

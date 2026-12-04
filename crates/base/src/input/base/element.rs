@@ -2900,7 +2900,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
                 if is_active {
                     if let Some(bg_color) = active_line_color {
                         window.paint_quad(
-                            gpui::PaintQuad::new(Bounds::new(p, size(bounds.size.width, height)))
+                            crate::paint_quad_new(Bounds::new(p, size(bounds.size.width, height)))
                                 .background(bg_color),
                         );
                     }
@@ -3047,7 +3047,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
                         ),
                     );
                     window.paint_quad(
-                        gpui::PaintQuad::new(ghost_bounds).background(editor_background),
+                        crate::paint_quad_new(ghost_bounds).background(editor_background),
                     );
 
                     // Paint ghost line text
@@ -3072,7 +3072,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
         if focused && show_cursor {
             for cursor_info in prepaint.cursor_infos_with_scroll() {
                 window.paint_quad(
-                    gpui::PaintQuad::new(cursor_info.bounds).background(editor_style.caret),
+                    crate::paint_quad_new(cursor_info.bounds).background(editor_style.caret),
                 );
             }
         }
@@ -3095,7 +3095,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
                 prepaint.ghost_lines_height,
                 editor_paddings,
             );
-            window.paint_quad(gpui::PaintQuad::new(gutter_bounds).background(gutter_bg));
+            window.paint_quad(crate::paint_quad_new(gutter_bounds).background(gutter_bg));
 
             // Each item is the normal lines.
             for (lines, &buffer_line) in line_numbers
@@ -3110,7 +3110,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
                 if is_active {
                     if let Some(bg_color) = active_line_color {
                         window.paint_quad(
-                            gpui::PaintQuad::new(Bounds::new(
+                            crate::paint_quad_new(Bounds::new(
                                 point(gutter_bounds.origin.x, p.y),
                                 size(gutter_bounds.size.width, height),
                             ))
@@ -3184,7 +3184,7 @@ impl<M: InputModeKind> Element for TextElement<M> {
                     // Paint background to cover any existing text
                     let bg_bounds = Bounds::new(p, size(first_line.width + px(4.), line_height));
                     window
-                        .paint_quad(gpui::PaintQuad::new(bg_bounds).background(editor_background));
+                        .paint_quad(crate::paint_quad_new(bg_bounds).background(editor_background));
 
                     // Paint first line completion text
                     _ = first_line.paint(p, line_height, text_align, None, window, cx);

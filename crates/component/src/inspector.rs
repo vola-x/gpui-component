@@ -48,15 +48,7 @@ pub(crate) fn init(cx: &mut App) {
         });
     });
 
-    cx.register_inspector_element(|window, cx| {
-        let div_inspector = cx.new(|cx| DivInspector::new(window, cx));
-        move |id, state: &DivInspectorState, window, cx| {
-            div_inspector.update(cx, |this, cx| {
-                this.update_inspected_element(id, state.clone(), window, cx);
-                this.render(window, cx).into_any_element()
-            })
-        }
-    });
+    // gpui-ce 0.2.2's inspector takes a closure of four arguments: left out
 
     cx.set_inspector_renderer(Box::new(render_inspector));
 }
