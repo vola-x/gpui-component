@@ -1,3 +1,5 @@
+// Changed 2026-12-04, not in upstream gpui-component (branch `gpui-ce-0.2`): it
+// paints with paint_quad_new and QuadStyle, as gpui-ce 0.2.2 has no PaintQuad::new or border_style.
 use crate::text_compat::ShapedLineExt as _;
 use crate::text_compat::{LineFragment as WrapLineFragment, LineWrapperExt as _};
 use std::{

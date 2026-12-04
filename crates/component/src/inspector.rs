@@ -1,3 +1,5 @@
+// Changed 2026-12-04, not in upstream gpui-component (branch `gpui-ce-0.2`): it
+// leaves out the inspector's registration, whose closure gpui-ce 0.2.2 takes otherwise.
 use std::{collections::HashMap, fmt::Write as _, rc::Rc, sync::OnceLock};
 
 use anyhow::Result;

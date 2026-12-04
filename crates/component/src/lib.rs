@@ -1,3 +1,5 @@
+// Changed 2026-12-04, not in upstream gpui-component (branch `gpui-ce-0.2`): it
+// adds paint_quad_new, for gpui-ce 0.2.2's PaintQuad, and builds the inspector only with its feature.
 use gpui::App;
 use std::ops::Deref;
 use std::sync::LazyLock;

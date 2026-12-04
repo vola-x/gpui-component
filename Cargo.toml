@@ -1,3 +1,5 @@
+# Changed 2026-12-04, not in upstream gpui-component (branch `gpui-ce-0.2`): it
+# asks for crates.io's gpui-ce 0.2.2 and its 0.1.0 platform, web and macros crates.
 [workspace]
 default-members = ["crates/story"]
 members = [

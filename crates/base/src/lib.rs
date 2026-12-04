@@ -1,3 +1,5 @@
+// Changed 2026-12-04, not in upstream gpui-component (branch `gpui-ce-0.2`): it
+// adds paint_quad_new and QuadStyle, for gpui-ce 0.2.2's PaintQuad.
 //! Behavior and infrastructure foundations for GPUI applications.
 //!
 //! Primitives deliberately avoid presentation styles. Layout, positioning,
