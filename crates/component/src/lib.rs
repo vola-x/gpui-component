@@ -7,7 +7,7 @@ mod element_ext;
 pub mod global_state;
 mod icon;
 mod index_path;
-#[cfg(any(feature = "inspector", debug_assertions))]
+#[cfg(feature = "inspector")]
 mod inspector;
 mod root;
 mod sizing;
@@ -105,7 +105,7 @@ pub use gpui_component_macros::icon_named;
 pub use icon::*;
 pub use index_path::IndexPath;
 pub use input::{Rope, RopeExt, RopeLines};
-#[cfg(any(feature = "inspector", debug_assertions))]
+#[cfg(feature = "inspector")]
 pub use inspector::*;
 pub use resizable::{
     ResizablePanel, ResizablePanelEvent, ResizablePanelGroup, ResizableState, h_resizable,
@@ -127,7 +127,7 @@ rust_i18n::i18n!("locales", fallback = "en");
 pub fn init(cx: &mut App) {
     theme::init(cx);
     global_state::init(cx);
-    #[cfg(any(feature = "inspector", debug_assertions))]
+    #[cfg(feature = "inspector")]
     inspector::init(cx);
     root::init(cx);
     gpui_base::init(cx);
